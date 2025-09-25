@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Hospital Resource Dashboard</h2>
+  <form class="d-flex" method="GET" action="{{ url_for('index') }}">
+    <input class="form-control me-2" type="search" name="q" placeholder="Search by city or hospital" value="{{ query }}">
+    <button class="btn btn-outline-primary" type="submit">Search</button>
+  </form>
+</div>
+
+<table class="table table-hover align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>Hospital</th>
+      <th>City</th>
+      <th>Beds</th>
+      <th>Oxygen</th>
+      <th>Ventilators</th>
+      <th>Last Updated</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for h in hospitals %}
+    <tr>
+      <td>{{ h['name'] }}</td>
+      <td>{{ h['city'] }}</td>
+      <td>{{ h['beds'] }}</td>
+      <td>{{ h['oxygen'] }}</td>
+      <td>{{ h['ventilators'] }}</td>
+      <td>{{ h['last_updated'] or '-' }}</td>
+      <td>
+        {% if h['beds'] < 5 or h['oxygen'] < 5 or h['ventilators'] < 2 %}
+          <span class="badge bg-danger">Low</span>
+        {% elif h['beds'] < 10 or h['oxygen'] < 10 or h['ventilators'] < 5 %}
+          <span class="badge bg-warning text-dark">Moderate</span>
+        {% else %}
+          <span class="badge bg-success">Good</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center">No hospitals found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

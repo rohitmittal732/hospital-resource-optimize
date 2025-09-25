@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Search Results for "{{ query }}"</h2>
+
+{% if hospitals %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Location</th>
+            <th>Beds</th>
+            <th>Oxygen</th>
+            <th>Ventilators</th>
+            <th>Last Updated</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for h in hospitals %}
+        <tr>
+            <td>{{ h['name'] }}</td>
+            <td>{{ h['city'] }}</td>
+            <td>{{ h['location'] or '-' }}</td>
+            <td>{{ h['beds'] }}</td>
+            <td>{{ h['oxygen'] }}</td>
+            <td>{{ h['ventilators'] }}</td>
+            <td>{{ h['last_updated'] }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hospitals found matching "{{ query }}".</p>
+{% endif %}
+{% endblock %}

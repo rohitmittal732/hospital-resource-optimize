@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Add Hospital{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-3">Add Hospital Resource</h4>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Hospital Name</label>
+            <input class="form-control" name="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">City</label>
+            <input class="form-control" name="city" required>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Beds</label>
+              <input type="number" class="form-control" name="beds" min="0" value="0">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Oxygen</label>
+              <input type="number" class="form-control" name="oxygen" min="0" value="0">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Ventilators</label>
+              <input type="number" class="form-control" name="ventilators" min="0" value="0">
+            </div>
+          </div>
+          <button class="btn btn-success">Add Hospital</button>
+          <a href="{{ url_for('admin') }}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
